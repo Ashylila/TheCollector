@@ -50,9 +50,11 @@ public unsafe class KupoOfFortuneWindowHandler
         if (!IsCardLive || !Addons.TryGetReady(AddonName, out var addon))
             return false;
 
+        var lottery = (AddonHWDLottery*)addon;
+        lottery->SelectedIndex = (byte)chestIndex;
+
         Callback.Fire(addon, true, 0, chestIndex);
 
-        var lottery = (AddonHWDLottery*)addon;
         _log.Debug($"HWDLottery: fired scratch callback (0, {chestIndex}); stage={lottery->Stage} selected={lottery->SelectedIndex}.");
         return true;
     }
